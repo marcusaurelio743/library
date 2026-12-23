@@ -1,11 +1,11 @@
 package libraryapi.model;
 
+import java.io.Serializable;
+import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.List;
 import java.util.Objects;
 
-import javax.persistence.CascadeType;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
@@ -13,28 +13,27 @@ import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.OneToMany;
 import javax.persistence.Table;
-import javax.persistence.Temporal;
-import javax.persistence.TemporalType;
 
 @Entity
-@Table(name = "autor")
-public class Autor {
+@Table(name = "tb_autor")
+public class Autor implements Serializable {
+	private static final long serialVersionUID = 1L;
+
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
+
 	@Column(length = 100, nullable = false)
 	private String nome;
-	@Column(name = "data_nascimento", nullable = false)
-	@Temporal(TemporalType.DATE)
-	private Date data_nascimento;
-	@Column(nullable = false, length = 50)
-	private String nacionalidade;
+	@Column(name = "data_de_nascimento" , nullable = false)
 	
-	@OneToMany(mappedBy = "autor",cascade = CascadeType.ALL)
-	List<Livro> livros = new ArrayList<>();
-	public List<Livro> getLivros() {
-		return livros;
-	}
+	private LocalDate DataNascimento;
+	@Column(length = 50 , nullable = false)
+	private String nascionalidade;
+	
+	@OneToMany(mappedBy = "autor")
+	private List<Livro> livros = new ArrayList<>();
+	
 
 	public Long getId() {
 		return id;
@@ -52,22 +51,23 @@ public class Autor {
 		this.nome = nome;
 	}
 
-	
-
-	public Date getData_nascimento() {
-		return data_nascimento;
+	public LocalDate getDataNascimento() {
+		return DataNascimento;
 	}
 
-	public void setData_nascimento(Date data_nascimento) {
-		this.data_nascimento = data_nascimento;
+	public void setDataNascimento(LocalDate dataNascimento) {
+		DataNascimento = dataNascimento;
 	}
 
-	public String getNacionalidade() {
-		return nacionalidade;
+	public String getNascionalidade() {
+		return nascionalidade;
 	}
 
-	public void setNacionalidade(String nacionalidade) {
-		this.nacionalidade = nacionalidade;
+	public void setNascionalidade(String nascionalidade) {
+		this.nascionalidade = nascionalidade;
+	}
+	public List<Livro> getLivros() {
+		return livros;
 	}
 
 	@Override
@@ -85,12 +85,6 @@ public class Autor {
 			return false;
 		Autor other = (Autor) obj;
 		return Objects.equals(id, other.id);
-	}
-
-	@Override
-	public String toString() {
-		return "Autor [id=" + id + ", nome=" + nome + ", data_nascimento=" + data_nascimento + ", nacionalidade="
-				+ nacionalidade + "]";
 	}
 
 }
