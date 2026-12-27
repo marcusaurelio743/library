@@ -87,4 +87,11 @@ public class Autor implements Serializable {
 		return Objects.equals(id, other.id);
 	}
 
+	@Override
+	public String toString() {
+		return "Autor [id=" + id + ", nome=" + nome + ", DataNascimento=" + DataNascimento + ", nascionalidade="
+				+ nascionalidade +  "]";
+	}
+	
+
 }
