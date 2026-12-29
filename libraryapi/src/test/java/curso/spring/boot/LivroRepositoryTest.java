@@ -44,5 +44,29 @@ public class LivroRepositoryTest {
 		
 		
 	}
+	@Test
+	public void testSalvaLivroCascata() {
+		Autor autor = new Autor();
+		autor.setNascionalidade("Brasileirasss");
+		autor.setNome("Novo Autors");
+		autor.setDataNascimento(LocalDate.of(1993,05,15));
+		
+		autorRepository.save(autor);
+		Livro livro = new Livro();
+		livro.setAutor(autor);
+		livro.setDataPublicacao(LocalDate.of(2013, 7, 17));
+		livro.setIsbn("GGFDFDFDFDF");
+		livro.setGenero(GeneroLivro.AVENTRURA);
+		livro.setPreco(BigDecimal.valueOf(15.60));
+		livro.setTitulo("Livro para Teste");
+		livro = livroRepository.save(livro);
+		
+		logger.info("livro ISBN: "+livro.getIsbn());
+		logger.info("livro TITULO: "+livro.getTitulo());
+		logger.info("livro AUTOR: "+livro.getAutor().getNome());
+		logger.info("livro GENERO: "+livro.getGenero());
+		
+		
+	}
 
 }

@@ -5,6 +5,7 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.Objects;
 
+import javax.persistence.CascadeType;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.EnumType;
@@ -36,7 +37,7 @@ public class Livro implements Serializable {
 	@Column(name="preco", nullable = false,precision = 18,scale = 2)
 	private BigDecimal preco;
 	
-	@ManyToOne
+	@ManyToOne //(cascade = CascadeType.ALL)
 	@JoinColumn(name = "id_autor")
 	private Autor autor;
 
