@@ -68,5 +68,24 @@ public class LivroRepositoryTest {
 		
 		
 	}
+	
+	@Test
+	public void atualizarAutorLivroTest() {
+		Livro livroparaAtualizar = livroRepository.findById(5L).orElse(null);
+		Autor autor = autorRepository.findById(3L).orElse(null);
+		livroparaAtualizar.setAutor(autor);
+		livroparaAtualizar.setTitulo("Livro Novo Capa dura");
+		
+		livroRepository.save(livroparaAtualizar);
+		logger.info("livro ISBN: "+livroparaAtualizar.getIsbn());
+		logger.info("livro TITULO: "+livroparaAtualizar.getTitulo());
+		logger.info("livro AUTOR: "+livroparaAtualizar.getAutor().getNome());
+		logger.info("livro GENERO: "+livroparaAtualizar.getGenero());
+		
+	}
+	@Test
+	public void deletarLivoTest() {
+		livroRepository.deleteById(3L);
+	}
 
 }
