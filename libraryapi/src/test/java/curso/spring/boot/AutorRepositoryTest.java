@@ -1,6 +1,7 @@
 package curso.spring.boot;
 
 import java.time.LocalDate;
+import java.util.List;
 import java.util.Optional;
 import java.util.logging.Logger;
 
@@ -39,6 +40,15 @@ public class AutorRepositoryTest {
 			autorEncontrado.setNome("autor Modificado");
 			autorEncontrado = repository.save(autorEncontrado);
 			logger.info("autor atualizado: "+autorEncontrado);
+		}
+	}
+	
+	@Test
+	public void testListarAutor() {
+		List<Autor> autores = repository.findAll();
+		
+		for (Autor autor : autores) {
+			logger.info("autor: "+autor);
 		}
 	}
 

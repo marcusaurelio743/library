@@ -1,0 +1,48 @@
+package curso.spring.boot;
+
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.util.logging.Logger;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+
+import libraryapi.LibraryApiApplication;
+import libraryapi.model.Autor;
+import libraryapi.model.GeneroLivro;
+import libraryapi.model.Livro;
+import libraryapi.repository.AutorRepository;
+import libraryapi.repository.LivroRepository;
+
+@SpringBootTest(classes = LibraryApiApplication.class)
+public class LivroRepositoryTest {
+	@Autowired
+	private LivroRepository livroRepository;
+	@Autowired
+	private AutorRepository autorRepository;
+	
+	Logger logger = Logger.getLogger(LivroRepositoryTest.class.getName());
+	
+	@Test
+	public void testSalvaLivro() {
+		Autor autor  = autorRepository.findById(2L).orElse(null);
+		
+		Livro livro = new Livro();
+		livro.setAutor(autor);
+		livro.setDataPublicacao(LocalDate.of(2013, 7, 17));
+		livro.setIsbn("GGFDFDFDFDF");
+		livro.setGenero(GeneroLivro.AVENTRURA);
+		livro.setPreco(BigDecimal.valueOf(15.60));
+		livro.setTitulo("As aventuras do Barbaro");
+		livro = livroRepository.save(livro);
+		
+		logger.info("livro ISBN: "+livro.getIsbn());
+		logger.info("livro TITULO: "+livro.getTitulo());
+		logger.info("livro AUTOR: "+livro.getAutor().getNome());
+		logger.info("livro GENERO: "+livro.getGenero());
+		
+		
+	}
+
+}
