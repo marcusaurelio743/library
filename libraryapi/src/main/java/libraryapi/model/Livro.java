@@ -112,6 +112,12 @@ public class Livro implements Serializable {
 		Livro other = (Livro) obj;
 		return Objects.equals(id, other.id);
 	}
+
+	@Override
+	public String toString() {
+		return "Livro [id=" + id + ", isbn=" + isbn + ", titulo=" + titulo + ", dataPublicacao=" + dataPublicacao
+				+ ", genero=" + genero + ", preco=" + preco + ", autor=" + autor + "]";
+	}
 	
 	
 

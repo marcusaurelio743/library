@@ -2,6 +2,7 @@ package curso.spring.boot;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.List;
 import java.util.logging.Logger;
 
 import org.junit.jupiter.api.Test;
@@ -86,6 +87,48 @@ public class LivroRepositoryTest {
 	@Test
 	public void deletarLivoTest() {
 		livroRepository.deleteById(3L);
+	}
+	
+	@Test
+	public void buscaPorTituloTest() {
+		List<Livro> livros = livroRepository.findByTitulo("As aventuras do Barbaro");
+		logger.info("Lista de livros encontrado");
+		logger.info("=====================================================================");
+		for (Livro livro : livros) {
+			logger.info(""+livro);
+		}
+	}
+	
+	@Test
+	public void buscaPorIsbnTest() {
+		List<Livro> livros = livroRepository.findByIsbn("GGFDFDFDFDF");
+		logger.info("Lista de livros encontrado");
+		logger.info("=====================================================================");
+		for (Livro livro : livros) {
+			logger.info(""+livro);
+		}
+		
+		logger.info("======================================================================");
+	}
+	@Test
+	public void testListaBuscaOrdenada() {
+		List<Livro> livros = livroRepository.listarTodosLivrosOrdenadoTitulo();
+		logger.info("================================================================================");
+		for (Livro livro : livros) {
+			logger.info(""+livro);
+		}
+		logger.info("======================================================");
+	}
+	
+	@Test
+	public void testListarAutoresLivro() {
+		List<Autor> autoresLivro = livroRepository.listarAutoresDosLivros();
+		logger.info("====================Autores==============================");
+			for (Autor autor : autoresLivro) {
+				logger.info(""+autor);
+			}
+		
+		logger.info("==================================================");
 	}
 
 }
